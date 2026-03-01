@@ -11,6 +11,9 @@ Skills live in `.claude/skills/`. Clone this repo and any Claude Code session op
 | Skill | Command | What it does |
 |-------|---------|--------------|
 | Ticket Generator | `/ticket` | Asks 3-4 questions, then produces a Notion-ready product ticket |
+| Sprint Retro | `/retro` | Turns sprint notes into a structured retrospective ready to paste into Notion |
+| Brief | `/brief` | Turns a vague idea or problem into a structured one-page brief |
+| Interview Debrief | `/interview-debrief` | Structures raw research notes into insights, quotes, and implications |
 
 ---
 
@@ -29,36 +32,14 @@ You can also copy the `.claude/` folder into any existing project to bring the s
 
 ## How to use `/ticket`
 
-Type `/ticket` in Claude Code. Claude will ask four questions in one message:
+Type `/ticket` in Claude Code. Claude asks four questions, then produces a formatted draft.
 
 1. What is the feature, bug, or task?
 2. Why are we doing this?
 3. Any specific requirements, constraints, or edge cases?
 4. Any context to include (Figma links, related tickets, dependencies)?
 
-Answer all four, and Claude produces a formatted draft. You get one round to refine before the final output.
-
-### Example conversation
-
-**You:** `/ticket`
-
-**Claude:**
-
-> I'll help you draft a product ticket. Answer these four questions and I'll produce a formatted draft ready to paste into Notion.
->
-> 1. **What is the feature, bug, or task?** Give me a clear, plain-English description.
-> 2. **Why are we doing this?** What user or business problem does it solve?
-> 3. **Any specific requirements, constraints, or edge cases?** Include anything the engineer needs to know.
-> 4. **Any context to include?** Figma links, related tickets, dependencies, screenshots.
-
-**You:**
-
-> 1. Add a guest checkout flow -- users should be able to complete a purchase without creating an account
-> 2. We're losing ~15% of conversions at the account creation step. Guests have no reason to create an account before buying.
-> 3. Guest orders must still capture email for order confirmation. Marketing opt-in should be optional, not a blocker. Existing logged-in flow unchanged.
-> 4. Related to ticket SHOP-204 (checkout redesign). Figma: [link TBC]
-
-**Claude:**
+### Example output
 
 ```markdown
 ## Summary
@@ -85,6 +66,107 @@ Approximately 15% of users drop off at the account creation step during checkout
 Related ticket: SHOP-204 (checkout redesign)
 Figma: [link TBC]
 Screenshots: [add before/after flows]
+```
+
+---
+
+## How to use `/retro`
+
+Type `/retro` in Claude Code. Claude asks four questions, then produces a formatted draft.
+
+1. What sprint or period is this for?
+2. What went well?
+3. What didn't go well, or what would you improve?
+4. What actions are you committing to?
+
+### Example output
+
+```markdown
+## Sprint Retro — Sprint 24
+
+## What went well
+- Shipped guest checkout MVP on time
+- Good alignment with engineering throughout -- no last-minute scope surprises
+- New ticket format (summary + AC) reduced time spent in refinement
+
+## What to improve
+- QA was under-resourced, causing a two-day sign-off delay
+- Previous retro actions were not reviewed or followed up
+
+## Actions
+- [ ] Tom: book QA capacity at sprint planning, not after
+- [ ] Everyone: review previous retro actions at the start of each retro
+```
+
+---
+
+## How to use `/brief`
+
+Type `/brief` in Claude Code. Claude asks four questions, then produces a formatted draft.
+
+1. What's the idea or problem?
+2. What's driving this now?
+3. What does success look like?
+4. What are the open questions or unknowns?
+
+### Example output
+
+```markdown
+## Brief — Guest Checkout
+
+## Problem
+Approximately 15% of users abandon checkout at the account creation step. First-time buyers have no incentive to register before completing a purchase, making the requirement a friction point with no benefit at that stage.
+
+## Proposed approach
+Introduce a guest checkout path that allows users to complete a purchase with an email address only, bypassing account creation. Account creation can be offered post-purchase.
+
+## Success looks like
+- Checkout conversion rate improves by at least 5 percentage points within 60 days of launch
+- No increase in order query or support volume related to account access
+
+## Open questions
+- Do guest orders need to be retrievable post-purchase, and if so, how?
+- What is the marketing opt-in requirement for guest email capture?
+- Does this affect any loyalty or repeat-purchase mechanics downstream?
+```
+
+---
+
+## How to use `/interview-debrief`
+
+Type `/interview-debrief` in Claude Code. Claude asks four questions -- including one where you paste your raw notes -- then produces a formatted debrief.
+
+1. Who did you speak to? (role and context, no names needed)
+2. What were you trying to learn?
+3. What did they say? (paste raw notes or observations)
+4. Anything that surprised you, or that you want to follow up on?
+
+### Example output
+
+```markdown
+## Interview Debrief — February / Returning Customer
+
+## Participant
+Returning customer, 3+ years, primarily buys as gifts for others.
+
+## What we were trying to learn
+Whether customers understand the personalisation options available at checkout, and whether the current UI supports confident decision-making.
+
+## Key insights
+- The participant was unaware that font and colour choices could be previewed before purchasing
+- Gift messaging was described as "hidden" -- found only after clicking through to the cart
+- Price sensitivity was low for personalised items; perceived value was high
+
+## Notable quotes
+> "I just assumed it would look like the picture on the product page. I didn't realise I could change anything."
+> "If I'm buying it as a gift I want to know it looks right before I pay. That's the whole point."
+
+## Surprises / things to follow up
+- Strong emotional attachment to the physical product -- digital preview was less important than expected; participant wanted to trust the brand rather than verify
+- Worth exploring: does a stronger brand trust signal reduce the need for a preview entirely?
+
+## Implications
+The personalisation UI may be losing conversions not because the options are bad, but because they are not discoverable. A single follow-up session focused on the product page experience would help confirm whether this is a navigation problem or a copy problem.
 ```
 
 ---
@@ -118,6 +200,4 @@ See the [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-co
 
 I'm a senior PM building AI literacy and shipping AI-powered tools. This repo is part of a broader portfolio of projects exploring agent infrastructure, RAG, and structured prompt design.
 
-The `/ticket` skill is designed around a real workflow problem: context switching between a conversation and a Notion template is slow and lossy. A skill that asks the right questions and formats the output correctly removes the friction entirely.
-
-Read more: [PM in the Machine](https://github.com/jackhendon)
+Each skill is designed around a real workflow problem: the context switch between a conversation and a blank Notion template is slow and lossy. A skill that asks the right questions and formats the output correctly removes the friction entirely.
